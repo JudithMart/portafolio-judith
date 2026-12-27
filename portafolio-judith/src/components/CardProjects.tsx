@@ -71,11 +71,11 @@ const CardProjects: React.FC<ProjectsProps> = ({
           IMAGEN
       ========================== */}
       <img
-        src={image || "/Projects/BiCitas.png"}
+        src={image || "/Projects/BiCitas.webp"}
         alt={title || "Project"}
         className=" object-contain transition-all duration-300  md:group-hover:scale-105 md:group-hover:opacity-0
           h-full
-          w-full"
+          w-full px-[19.5%] pt-[4.5%]"
       />
 
       {/* =========================

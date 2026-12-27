@@ -246,7 +246,7 @@ export const defaultContent: SiteContent = {
   ],
   projects: [
     {
-      image: "/Projects/BiCitas.png",
+      image: "/Projects/BiCitas.webp",
       demo: "https://www.bicitashistoricas.com/",
       title: "Interactive Map",
       titleEs: "Mapa interactivo",
@@ -266,7 +266,7 @@ export const defaultContent: SiteContent = {
     },
 
     {
-      image: "/Projects/chefPick.png",
+      image: "/Projects/chefPick.webp",
       demo: "https://chefpick.vercel.app/",
       title: "ChefPick",
       description:
@@ -283,7 +283,7 @@ export const defaultContent: SiteContent = {
       ],
     },
     {
-      image: "/Projects/GenCode.png",
+      image: "/Projects/GenCode.webp",
       demo: "https://gencodetech.com/",
       title: "GenCode Tech",
       description:
@@ -300,7 +300,7 @@ export const defaultContent: SiteContent = {
       ],
     },
     {
-      image: "/Projects/Invitacion.png",
+      image: "/Projects/Invitacion.webp",
       title: "Wedding Invitation",
       titleEs: "Invitación de boda",
       description:
@@ -311,7 +311,7 @@ export const defaultContent: SiteContent = {
       technologies: ["JavaScript", "React", "Tailwind CSS"],
     },
     {
-      image: "/Projects/Pasitos.png",
+      image: "/Projects/Pasitos.webp",
       title: "PASITOS” VIDEO GAME",
       titleEs: "VIDEOJUEGO “PASITOS”",
       description:
@@ -323,7 +323,7 @@ export const defaultContent: SiteContent = {
       doc: "/projects/pasitos",
     },
     {
-      image: "/Projects/Vuelos.png",
+      image: "/Projects/Vuelos.webp",
       title: "FLIGHT SEARCH ENGINE",
       titleEs: "BUSCADOR DE VUELOS",
       description:

@@ -5,6 +5,8 @@ import type { SiteContent } from "./types";
 const API_VERSION = "2026-12-01";
 const TIMEOUT_MS = 4000;
 
+// trim=auto quita el margen transparente de cada imagen de proyecto, para que
+// todas queden alineadas y del mismo tamaño aunque se exporten distinto.
 const query = `{
   "profile": *[_id == "profile"][0]{
     greeting, greetingEs, headline, headlineEs, aboutTitle, aboutTitleEs,
@@ -39,7 +41,7 @@ const query = `{
   "projects": *[_id == "projects"][0]{
     "items": coalesce(items[]{
       title, titleEs,
-      "image": image.asset->url + "?w=800&fit=max&auto=format",
+      "image": image.asset->url + "?trim=auto&w=800&fit=max&auto=format",
       demo, github, doc, description, descriptionEs,
       "technologies": coalesce(technologies, [])
     }, [])
