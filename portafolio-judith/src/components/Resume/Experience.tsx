@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface ExperienceProps {
@@ -26,8 +27,20 @@ const Experience: React.FC<ExperienceProps> = ({
               {company}
             </Link>
           ) : link ? (
-            <a href={link} className="hover:underline">
-              <h3 className="text-lg font-semibold text-gray-200">{company}</h3>
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline"
+            >
+              <h3 className="text-lg font-semibold text-gray-200">
+                {company}
+                <ExternalLink
+                  size={14}
+                  aria-hidden="true"
+                  className="inline-block ml-1.5 mb-1 text-[#8FC9BD]"
+                />
+              </h3>
             </a>
           ) : (
             <h3 className="text-lg font-semibold text-gray-200">{company}</h3>

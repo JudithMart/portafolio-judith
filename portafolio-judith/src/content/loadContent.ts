@@ -14,8 +14,10 @@ const query = `{
   },
   "resume": *[_id == "resume"][0]{
     name, headline, headlineEs, location, phone, email, linkedin, github,
-    "pdf": pdf.asset->url + "?dl=",
-    "pdfEs": pdfEs.asset->url + "?dl=",
+    "pdfs": {
+      "en": pdf.asset->url + "?dl=",
+      "es": pdfEs.asset->url + "?dl="
+    },
     "summary": coalesce(summary, []), summaryEs,
     "experience": coalesce(experience[]{
       company, companyEs, role, roleEs, date, dateEs, link, doc,

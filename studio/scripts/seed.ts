@@ -28,12 +28,14 @@ const withKeys = <T extends object>(type: string, items: T[]) =>
   }));
 
 const { profile, resume, courses, projects, tools } = defaultContent;
+const { pdfs, ...resumeFields } = resume;
 
 const sections: Record<string, () => Promise<object>> = {
   profile: async () => profile,
   resume: async () => ({
-    ...resume,
-    pdf: await upload("file", resume.pdf),
+    ...resumeFields,
+    pdf: await upload("file", pdfs.en ?? undefined),
+    pdfEs: await upload("file", pdfs.es ?? undefined),
     experience: withKeys("job", resume.experience),
     projects: withKeys("resumeProject", resume.projects),
     education: withKeys("school", resume.education),

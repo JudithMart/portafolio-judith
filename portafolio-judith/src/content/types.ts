@@ -93,8 +93,8 @@ export interface ResumeContent {
   email?: string;
   linkedin?: string;
   github?: string;
-  pdf?: string;
-  pdfEs?: string | null;
+  // Un CV por idioma, para ofrecer los dos en cualquier idioma del sitio.
+  pdfs: { en?: string | null; es?: string | null };
   summary: string[];
   summaryEs?: string[] | null;
   experience: ExperienceItem[];

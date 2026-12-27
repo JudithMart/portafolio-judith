@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "motion/react";
+import { Download } from "lucide-react";
 import BackgroundGray from "../components/BackgroundGray";
 import Skill from "../components/Resume/Skill";
 import SectionTitle from "../components/Resume/SectionTitle";
@@ -12,6 +13,11 @@ import { useLanguage } from "../i18n/useLanguage";
 const Resume: React.FC = () => {
   const { resume } = useContent();
   const { language, t } = useLanguage();
+
+  // Primero el CV en el idioma del sitio, y solo los que existan.
+  const downloads = (
+    language === "es" ? (["es", "en"] as const) : (["en", "es"] as const)
+  ).filter((pdfLanguage) => resume.pdfs[pdfLanguage]);
 
   return (
     <motion.main
@@ -198,22 +204,24 @@ const Resume: React.FC = () => {
             {/* =========================
                 DOWNLOAD
             ========================== */}
-            {resume.pdf && (
+            {downloads.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65 }}
-                className="mt-12 pt-8 border-t border-white/10 flex justify-center"
+                className="mt-12 pt-8 border-t border-white/10 flex flex-wrap justify-center gap-4"
               >
-                <a
-                  href={resume.pdf}
-                  download
-                  className=" px-6 py-3 rounded-2xl bg-[#6C958D] text-white font-semibold text-sm shadow-lg hover:scale-105 hover:bg-[#7da99f] transition-all duration-300"
-                >
-                  {language === "es" && !resume.pdfEs
-                    ? t.resume.downloadFallback
-                    : t.resume.download}
-                </a>
+                {downloads.map((pdfLanguage) => (
+                  <a
+                    key={pdfLanguage}
+                    href={resume.pdfs[pdfLanguage] ?? undefined}
+                    download
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#6C958D] text-white font-semibold text-sm shadow-lg hover:scale-105 hover:bg-[#7da99f] transition-all duration-300"
+                  >
+                    <Download size={16} aria-hidden="true" />
+                    {t.resume.download[pdfLanguage]}
+                  </a>
+                ))}
               </motion.div>
             )}
           </div>

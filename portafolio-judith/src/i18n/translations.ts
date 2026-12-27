@@ -32,8 +32,7 @@ const en = {
     education: "Education",
     achievements: "Achievements",
     skills: "Technical Skills",
-    download: "DOWNLOAD RESUME",
-    downloadFallback: "DOWNLOAD RESUME",
+    download: { en: "RESUME IN ENGLISH", es: "RESUME IN SPANISH" },
   },
   contact: {
     title: "Interested in working together?",
@@ -142,8 +141,7 @@ const es: Translations = {
     education: "Educación",
     achievements: "Logros",
     skills: "Habilidades técnicas",
-    download: "DESCARGAR CV",
-    downloadFallback: "DESCARGAR CV (EN INGLÉS)",
+    download: { en: "CV EN INGLÉS", es: "CV EN ESPAÑOL" },
   },
   contact: {
     title: "¿Te interesa que trabajemos en equipo?",
