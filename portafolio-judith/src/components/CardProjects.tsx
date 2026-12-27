@@ -19,6 +19,7 @@ import {
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 import { IoDocumentsOutline } from "react-icons/io5";
+import { useLanguage } from "../i18n/useLanguage";
 
 interface ProjectsProps {
   image?: string;
@@ -57,6 +58,7 @@ const CardProjects: React.FC<ProjectsProps> = ({
   title,
   technologies,
 }) => {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = React.useState(false);
   return (
     <article
@@ -95,7 +97,7 @@ const CardProjects: React.FC<ProjectsProps> = ({
             className=" flex  items-center gap-1 text-xs font-thin text-white/80 transition-colors hover:text-[#8FC9BD] "
           >
             <ExternalLink size={14} />
-            Live
+            {t.projects.live}
           </a>
         )}
 
@@ -120,7 +122,7 @@ const CardProjects: React.FC<ProjectsProps> = ({
             className=" flex items-center gap-2 font-thin text-xs text-white hover:text-[#8FC9BD]"
           >
             <IoDocumentsOutline size={14} />
-            Details
+            {t.projects.details}
           </Link>
         )}
       </div>
@@ -149,7 +151,9 @@ const CardProjects: React.FC<ProjectsProps> = ({
 
         {/* TECHNOLOGIES */}
         <div className="mt-2">
-          <p className="text-sm font-medium text-[#5E5E5C] ">Technologies</p>
+          <p className="text-sm font-medium text-[#5E5E5C] ">
+            {t.projects.technologies}
+          </p>
 
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {technologies?.map((tech) => {
@@ -180,7 +184,7 @@ const CardProjects: React.FC<ProjectsProps> = ({
               className=" flex items-center gap-2 text-sm font-thin text-white hover:text-[#8FC9BD]"
             >
               <ExternalLink size={18} />
-              Live
+              {t.projects.live}
             </a>
           )}
 
@@ -205,7 +209,7 @@ const CardProjects: React.FC<ProjectsProps> = ({
               className=" flex items-center gap-2 font-thin text-sm text-white hover:text-[#8FC9BD]"
             >
               <IoDocumentsOutline size={19} />
-              Details
+              {t.projects.details}
             </Link>
           )}
         </div>

@@ -1,12 +1,14 @@
 import React from "react";
 import { motion } from "motion/react";
 import { useContent } from "../content/useContent";
+import { useLanguage } from "../i18n/useLanguage";
 import ArrowLine from "../components/ArrowLine";
 import Button from "../components/Button";
 import BackgroundGray from "../components/BackgroundGray";
 
 const About: React.FC = () => {
   const { profile } = useContent();
+  const { t } = useLanguage();
 
   return (
     <>
@@ -79,11 +81,11 @@ const About: React.FC = () => {
             className=" absolute z-30 -bottom-[20px] md:-bottom-[15px] left-1/2 -translate-x-1/2 flex flex-wrap justify-center items-center
           gap-5 sm:gap-8   md:gap-16  w-full"
           >
-            <Button texto="COURSES" link="/courses" />
+            <Button texto={t.sections.courses} link="/courses" />
 
-            <Button texto="PROJECTS" link="/projects" />
+            <Button texto={t.sections.projects} link="/projects" />
 
-            <Button texto="TOOLS" link="/tools" />
+            <Button texto={t.sections.tools} link="/tools" />
           </div>
         </div>
       </motion.main>

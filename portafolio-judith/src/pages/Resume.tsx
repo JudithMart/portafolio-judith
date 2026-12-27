@@ -7,9 +7,11 @@ import Achievement from "../components/Resume/Achievement";
 import ProjectCard from "../components/Resume/ProjectCard";
 import Experience from "../components/Resume/Experience";
 import { useContent } from "../content/useContent";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Resume: React.FC = () => {
   const { resume } = useContent();
+  const { language, t } = useLanguage();
 
   return (
     <motion.main
@@ -84,7 +86,7 @@ const Resume: React.FC = () => {
               transition={{ delay: 0.15 }}
               className="mt-10"
             >
-              <SectionTitle title="Professional Summary" />
+              <SectionTitle title={t.resume.summary} />
 
               {resume.summary.map((paragraph, index) => (
                 <p
@@ -105,7 +107,7 @@ const Resume: React.FC = () => {
               transition={{ delay: 0.25 }}
               className="mt-12"
             >
-              <SectionTitle title="Professional Experience" />
+              <SectionTitle title={t.resume.experience} />
 
               <div className="mt-6 space-y-8">
                 {resume.experience.map((job, index) => (
@@ -123,7 +125,7 @@ const Resume: React.FC = () => {
               transition={{ delay: 0.35 }}
               className="mt-12"
             >
-              <SectionTitle title="Projects" />
+              <SectionTitle title={t.resume.projects} />
 
               <div className="mt-6 grid md:grid-cols-2 gap-5">
                 {resume.projects.map((project, index) => (
@@ -142,7 +144,7 @@ const Resume: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 }}
               >
-                <SectionTitle title="Education" />
+                <SectionTitle title={t.resume.education} />
 
                 {resume.education.map((item, index) => (
                   <div key={index} className="mt-5">
@@ -165,7 +167,7 @@ const Resume: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <SectionTitle title="Achievements" />
+                <SectionTitle title={t.resume.achievements} />
 
                 <div className="mt-5 space-y-4">
                   {resume.achievements.map((achievement, index) => (
@@ -184,7 +186,7 @@ const Resume: React.FC = () => {
               transition={{ delay: 0.55 }}
               className="mt-12"
             >
-              <SectionTitle title="Technical Skills" />
+              <SectionTitle title={t.resume.skills} />
 
               <div className="mt-6 space-y-4">
                 {resume.skills.map((group, index) => (
@@ -208,7 +210,9 @@ const Resume: React.FC = () => {
                   download
                   className=" px-6 py-3 rounded-2xl bg-[#6C958D] text-white font-semibold text-sm shadow-lg hover:scale-105 hover:bg-[#7da99f] transition-all duration-300"
                 >
-                  DOWNLOAD RESUME
+                  {language === "es" && !resume.pdfEs
+                    ? t.resume.downloadFallback
+                    : t.resume.download}
                 </a>
               </motion.div>
             )}

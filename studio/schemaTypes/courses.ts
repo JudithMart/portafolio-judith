@@ -1,5 +1,6 @@
 import { BookIcon } from "@sanity/icons/Book";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { bilingual } from "./fields";
 
 export const courses = defineType({
   name: "courses",
@@ -18,12 +19,14 @@ export const courses = defineType({
           title: "Curso",
           type: "object",
           fields: [
-            defineField({
-              name: "title",
-              title: "Nombre",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
+            ...bilingual(
+              defineField({
+                name: "title",
+                title: "Nombre",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
             defineField({
               name: "image",
               title: "Imagen",

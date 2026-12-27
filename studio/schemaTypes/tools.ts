@@ -1,5 +1,6 @@
 import { WrenchIcon } from "@sanity/icons/Wrench";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { bilingual } from "./fields";
 
 export const tools = defineType({
   name: "tools",
@@ -40,12 +41,14 @@ export const tools = defineType({
               },
               validation: (rule) => rule.required(),
             }),
-            defineField({
-              name: "projects",
-              title: "Proyectos donde la usaste",
-              type: "array",
-              of: [{ type: "string" }],
-            }),
+            ...bilingual(
+              defineField({
+                name: "projects",
+                title: "Proyectos donde la usaste",
+                type: "array",
+                of: [{ type: "string" }],
+              }),
+            ),
           ],
           preview: { select: { title: "name", subtitle: "level" } },
         }),

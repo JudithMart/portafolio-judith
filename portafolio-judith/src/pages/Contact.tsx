@@ -3,8 +3,10 @@ import ArrowLine from "../components/ArrowLine";
 import BackgroundGray from "../components/BackgroundGray";
 import Contact_Methods from "../components/Contact/Contact_Methods";
 import ContactForm from "../components/Contact/ContactForm";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Contact: React.FC = () => {
+  const { t } = useLanguage();
   const [showForm, setShowForm] = useState(false);
   const methods = [
     {
@@ -29,7 +31,7 @@ const Contact: React.FC = () => {
     },
     {
       name: "Whatsapp",
-      link: "https://wa.me/524591237833?text=Hello%20Agui,%20I%20saw%20your%20portfolio%20and%20I`m%20interested%20in%20speaking%20with%20you.",
+      link: `https://wa.me/524591237833?text=${encodeURIComponent(t.whatsappMessage)}`,
       hover: "bg-green-500",
     },
   ];
@@ -40,11 +42,11 @@ const Contact: React.FC = () => {
         <BackgroundGray>
           <div className=" flex flex-col items-center justify-center py-10 px-4  md:p-20">
             <p className=" text-gray-200 text-xl text-center md:text-3xl font-semibold tracking-wider drop-shadow-lg">
-              Interested in working together?
+              {t.contact.title}
             </p>
 
             <p className=" mt-2 text-white font-light text-sm md:text-xl text-center">
-              Have a project or opportunity in mind? Let's talk.
+              {t.contact.subtitle}
             </p>
 
             <div className="mt-2">

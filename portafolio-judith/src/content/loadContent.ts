@@ -7,37 +7,47 @@ const TIMEOUT_MS = 4000;
 
 const query = `{
   "profile": *[_id == "profile"][0]{
-    greeting, headline, aboutTitle, "about": coalesce(about, [])
+    greeting, greetingEs, headline, headlineEs, aboutTitle, aboutTitleEs,
+    "about": coalesce(about, []), aboutEs
   },
   "resume": *[_id == "resume"][0]{
-    name, headline, location, phone, email, linkedin, github,
+    name, headline, headlineEs, location, phone, email, linkedin, github,
     "pdf": pdf.asset->url + "?dl=",
-    "summary": coalesce(summary, []),
+    "pdfEs": pdfEs.asset->url + "?dl=",
+    "summary": coalesce(summary, []), summaryEs,
     "experience": coalesce(experience[]{
-      company, role, date, link, doc, "description": coalesce(description, [])
+      company, companyEs, role, roleEs, date, dateEs, link, doc,
+      "description": coalesce(description, []), descriptionEs
     }, []),
-    "projects": coalesce(projects[]{title, date, description, technologies, link}, []),
-    "education": coalesce(education[]{school, degree, detail, dates}, []),
-    "achievements": coalesce(achievements[]{year, text}, []),
-    "skills": coalesce(skills[]{title, skills}, [])
+    "projects": coalesce(projects[]{
+      title, titleEs, date, dateEs, description, descriptionEs,
+      technologies, technologiesEs, link
+    }, []),
+    "education": coalesce(education[]{
+      school, degree, degreeEs, detail, detailEs, dates, datesEs
+    }, []),
+    "achievements": coalesce(achievements[]{year, text, textEs}, []),
+    "skills": coalesce(skills[]{title, titleEs, skills, skillsEs}, [])
   },
   "courses": *[_id == "courses"][0]{
     "items": coalesce(items[]{
-      title,
+      title, titleEs,
       "image": image.asset->url + "?w=800&fit=max&auto=format",
       "pdf": pdf.asset->url
     }, [])
   }.items,
   "projects": *[_id == "projects"][0]{
     "items": coalesce(items[]{
-      title,
+      title, titleEs,
       "image": image.asset->url + "?w=800&fit=max&auto=format",
-      demo, github, doc, description,
+      demo, github, doc, description, descriptionEs,
       "technologies": coalesce(technologies, [])
     }, [])
   }.items,
   "tools": *[_id == "tools"][0]{
-    "items": coalesce(items[]{name, level, "projects": coalesce(projects, [])}, [])
+    "items": coalesce(items[]{
+      name, level, "projects": coalesce(projects, []), projectsEs
+    }, [])
   }.items
 }`;
 

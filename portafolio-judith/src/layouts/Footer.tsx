@@ -3,8 +3,10 @@ import { FaLinkedin, FaInstagram, FaGithub, FaWhatsapp } from "react-icons/fa";
 import { motion } from "motion/react";
 
 import DogBlink from "../components/DogBlink";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Footer: React.FC = () => {
+  const { t } = useLanguage();
   const socialLinks = [
     {
       name: "GITHUB",
@@ -24,7 +26,7 @@ const Footer: React.FC = () => {
     {
       icon: FaWhatsapp,
       name: "Whatsapp",
-       link: "https://wa.me/524591237833?text=Hello%20Agui,%20I%20saw%20your%20portfolio%20and%20I`m%20interested%20in%20speaking%20with%20you.",
+       link: `https://wa.me/524591237833?text=${encodeURIComponent(t.whatsappMessage)}`,
     },
   ];
 
@@ -89,15 +91,16 @@ const Footer: React.FC = () => {
           className=" text-[#24312F] font-black italic uppercase leading-[0.82] tracking-[-0.06em]
              text-[4rem] sm:text-[5rem]  md:text-[7rem] lg:text-[8rem]6  "
         >
-          <p>Let's</p>
-          <p>talk</p>
+          {t.footer.title.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
 
         {/* RIGHT */}
 
         <div className=" flex flex-col items-end justify-start text-[#24312F] font-black italic uppercase leading-[0.8] ">
           <p className=" text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
-            BY AGUI
+            {t.footer.by}
           </p>
 
           <div className="relative">
@@ -124,7 +127,7 @@ const Footer: React.FC = () => {
         className="flex flex-col items-center justify-center mt-7 md:-mt-2"
       >
         <p className=" text-[#9A9A9A]  text-[9px] sm:text-xs  md:text-sm  uppercase  tracking-[0.3em]  text-center  ">
-          Frontend-focused Full-Stack Developer
+          {t.footer.role}
         </p>
 
         {/* SMALL LINE */}
@@ -197,14 +200,14 @@ const Footer: React.FC = () => {
 
         <div className=" absolute left-1/2 -translate-x-1/2 bottom-[-25px] flex items-end gap-8 md:gap-44 ">
           <DogBlink
-            openImage="/dogs/Chiquitin/open.png"
-            closedImage="/dogs/Chiquitin/close.png"
+            openImage="/dogs/Chiquitin/open.webp"
+            closedImage="/dogs/Chiquitin/close.webp"
             className=" hidden  md:block  md:w-20  md:h-20"
           />
 
           <DogBlink
-            openImage="/dogs/Chase/ChaseOpen.png"
-            closedImage="/dogs/Chase/ChaseClose.png"
+            openImage="/dogs/Chase/ChaseOpen.webp"
+            closedImage="/dogs/Chase/ChaseClose.webp"
             className="hidden md:block  md:w-20  md:h-20 "
           />
         </div>
@@ -216,7 +219,7 @@ const Footer: React.FC = () => {
           className=" group flex items-center gap-2  text-[#777] text-[8px] md:text-[10px]
           uppercase tracking-[0.25em] transition-colors duration-300  hover:text-[#8FC9BD] "
         >
-          <span>Back to top</span>
+          <span>{t.footer.backToTop}</span>
 
           <span className=" flex items-center justify-center w-6 h-6 md:w-7 md:h-7 rounded-full border border-[#6C958D]/70 text-[#6C958D] transition-all duration-300 group-hover:-translate-y-1
               group-hover:border-[#8FC9BD]

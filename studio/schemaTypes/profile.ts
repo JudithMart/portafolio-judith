@@ -1,6 +1,6 @@
 import { UserIcon } from "@sanity/icons/User";
 import { defineField, defineType } from "sanity";
-import { paragraphs } from "./fields";
+import { bilingual, paragraphs } from "./fields";
 
 export const profile = defineType({
   name: "profile",
@@ -8,26 +8,32 @@ export const profile = defineType({
   type: "document",
   icon: UserIcon,
   fields: [
-    defineField({
-      name: "greeting",
-      title: "Saludo de la página de inicio",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "headline",
-      title: "Puesto",
-      description: "Aparece en Inicio y en Sobre mí.",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "aboutTitle",
-      title: "Título de Sobre mí",
-      type: "string",
-      validation: (rule) => rule.required(),
-    }),
-    paragraphs("about", "Texto de Sobre mí"),
+    ...bilingual(
+      defineField({
+        name: "greeting",
+        title: "Saludo de la página de inicio",
+        type: "string",
+        validation: (rule) => rule.required(),
+      }),
+    ),
+    ...bilingual(
+      defineField({
+        name: "headline",
+        title: "Puesto",
+        description: "Aparece en Inicio y en Sobre mí.",
+        type: "string",
+        validation: (rule) => rule.required(),
+      }),
+    ),
+    ...bilingual(
+      defineField({
+        name: "aboutTitle",
+        title: "Título de Sobre mí",
+        type: "string",
+        validation: (rule) => rule.required(),
+      }),
+    ),
+    ...bilingual(paragraphs("about", "Texto de Sobre mí")),
   ],
   preview: { prepare: () => ({ title: "Inicio y Sobre mí" }) },
 });

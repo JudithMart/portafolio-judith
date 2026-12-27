@@ -1,6 +1,6 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { internalPage, paragraphs } from "./fields";
+import { bilingual, internalPage, paragraphs } from "./fields";
 
 export const resume = defineType({
   name: "resume",
@@ -16,15 +16,17 @@ export const resume = defineType({
     { name: "skills", title: "Habilidades" },
   ],
   fields: [
-    defineField({
-      name: "pdf",
-      title: "CV en PDF",
-      description:
-        "Es el archivo que se descarga con el botón DOWNLOAD RESUME. El texto de la página se edita en las otras pestañas.",
-      type: "file",
-      options: { accept: "application/pdf" },
-      group: "pdf",
-    }),
+    ...bilingual(
+      defineField({
+        name: "pdf",
+        title: "CV en PDF",
+        description:
+          "Es el archivo que se descarga con el botón del CV. El texto de la página se edita en las otras pestañas.",
+        type: "file",
+        options: { accept: "application/pdf" },
+        group: "pdf",
+      }),
+    ),
     defineField({
       name: "name",
       title: "Nombre completo",
@@ -32,13 +34,15 @@ export const resume = defineType({
       group: "contact",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "headline",
-      title: "Puesto",
-      type: "string",
-      group: "contact",
-      validation: (rule) => rule.required(),
-    }),
+    ...bilingual(
+      defineField({
+        name: "headline",
+        title: "Puesto",
+        type: "string",
+        group: "contact",
+        validation: (rule) => rule.required(),
+      }),
+    ),
     defineField({
       name: "location",
       title: "Ubicación",
@@ -71,7 +75,10 @@ export const resume = defineType({
       type: "url",
       group: "contact",
     }),
-    { ...paragraphs("summary", "Resumen profesional"), group: "contact" },
+    ...bilingual({
+      ...paragraphs("summary", "Resumen profesional"),
+      group: "contact",
+    }),
     defineField({
       name: "experience",
       title: "Experiencia",
@@ -84,32 +91,40 @@ export const resume = defineType({
           title: "Experiencia",
           type: "object",
           fields: [
-            defineField({
-              name: "company",
-              title: "Empresa o proyecto",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "role",
-              title: "Puesto",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "date",
-              title: "Fechas",
-              description: "Por ejemplo: March 2026 – June 2026",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "description",
-              title: "Actividades",
-              description: "Cada elemento es una viñeta.",
-              type: "array",
-              of: [{ type: "text", rows: 3 }],
-            }),
+            ...bilingual(
+              defineField({
+                name: "company",
+                title: "Empresa o proyecto",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "role",
+                title: "Puesto",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "date",
+                title: "Fechas",
+                description: "Por ejemplo: March 2026 – June 2026",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "description",
+                title: "Actividades",
+                description: "Cada elemento es una viñeta.",
+                type: "array",
+                of: [{ type: "text", rows: 3 }],
+              }),
+            ),
             defineField({ name: "link", title: "Enlace", type: "url" }),
             internalPage,
           ],
@@ -130,25 +145,33 @@ export const resume = defineType({
           title: "Proyecto",
           type: "object",
           fields: [
-            defineField({
-              name: "title",
-              title: "Nombre",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({ name: "date", title: "Fechas", type: "string" }),
-            defineField({
-              name: "description",
-              title: "Descripción",
-              type: "text",
-              rows: 3,
-            }),
-            defineField({
-              name: "technologies",
-              title: "Tecnologías",
-              description: "Por ejemplo: React · Node.js · Express",
-              type: "string",
-            }),
+            ...bilingual(
+              defineField({
+                name: "title",
+                title: "Nombre",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
+            ...bilingual(
+              defineField({ name: "date", title: "Fechas", type: "string" }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "description",
+                title: "Descripción",
+                type: "text",
+                rows: 3,
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "technologies",
+                title: "Tecnologías",
+                description: "Por ejemplo: React · Node.js · Express",
+                type: "string",
+              }),
+            ),
             defineField({ name: "link", title: "Enlace", type: "url" }),
           ],
           preview: { select: { title: "title", subtitle: "date" } },
@@ -172,21 +195,27 @@ export const resume = defineType({
               type: "string",
               validation: (rule) => rule.required(),
             }),
-            defineField({
-              name: "degree",
-              title: "Carrera o título",
-              type: "string",
-            }),
-            defineField({
-              name: "detail",
-              title: "Especialidad",
-              type: "string",
-            }),
-            defineField({
-              name: "dates",
-              title: "Fechas y estado",
-              type: "string",
-            }),
+            ...bilingual(
+              defineField({
+                name: "degree",
+                title: "Carrera o título",
+                type: "string",
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "detail",
+                title: "Especialidad",
+                type: "string",
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "dates",
+                title: "Fechas y estado",
+                type: "string",
+              }),
+            ),
           ],
           preview: { select: { title: "school", subtitle: "degree" } },
         }),
@@ -209,12 +238,14 @@ export const resume = defineType({
               type: "string",
               validation: (rule) => rule.required(),
             }),
-            defineField({
-              name: "text",
-              title: "Descripción",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
+            ...bilingual(
+              defineField({
+                name: "text",
+                title: "Descripción",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
           ],
           preview: { select: { title: "text", subtitle: "year" } },
         }),
@@ -231,20 +262,24 @@ export const resume = defineType({
           title: "Grupo",
           type: "object",
           fields: [
-            defineField({
-              name: "title",
-              title: "Grupo",
-              description: "Por ejemplo: Frontend",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
-            defineField({
-              name: "skills",
-              title: "Habilidades",
-              description: "Por ejemplo: React · Next.js · Vue.js",
-              type: "text",
-              rows: 2,
-            }),
+            ...bilingual(
+              defineField({
+                name: "title",
+                title: "Grupo",
+                description: "Por ejemplo: Frontend",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
+            ...bilingual(
+              defineField({
+                name: "skills",
+                title: "Habilidades",
+                description: "Por ejemplo: React · Next.js · Vue.js",
+                type: "text",
+                rows: 2,
+              }),
+            ),
           ],
           preview: { select: { title: "title", subtitle: "skills" } },
         }),

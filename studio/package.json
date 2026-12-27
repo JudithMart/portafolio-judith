@@ -11,7 +11,8 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "typecheck": "tsc --noEmit",
-    "seed": "sanity exec scripts/seed.ts --with-user-token"
+    "seed": "sanity exec scripts/seed.ts --with-user-token",
+    "translate": "sanity exec scripts/translate.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/icons": "^5.4.1",

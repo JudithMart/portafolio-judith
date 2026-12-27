@@ -1,4 +1,17 @@
-import { defineField } from "sanity";
+import { defineField, type FieldDefinition } from "sanity";
+
+// Un campo que se traduce: el original queda en inglés y a su lado aparece la
+// versión en español, con el mismo nombre terminado en Es (title → titleEs).
+export const bilingual = (field: FieldDefinition): FieldDefinition[] => [
+  { ...field, title: `${field.title} (inglés)` },
+  {
+    ...field,
+    name: `${field.name}Es`,
+    title: `${field.title} (español)`,
+    description: "Si lo dejas vacío, el sitio en español muestra el de inglés.",
+    validation: undefined,
+  } as FieldDefinition,
+];
 
 export const paragraphs = (name: string, title: string) =>
   defineField({

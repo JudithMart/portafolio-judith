@@ -5,9 +5,11 @@ import BackgroundGray from "../components/BackgroundGray";
 import { TypeAnimation } from "react-type-animation";
 import MegaTail from "../components/MegaTail";
 import { useContent } from "../content/useContent";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Home: React.FC = () => {
   const { profile } = useContent();
+  const { t } = useLanguage();
 
   return (
     <section className="flex items-center justify-center px-4 pt-36 md:pt-36 pb-28">
@@ -24,23 +26,25 @@ const Home: React.FC = () => {
           <BackgroundGray className="h-[300px] sm:h-[453px] ">
             <div className=" flex flex-col items-center justify-center">
               <TypeAnimation
+                key={profile.greeting}
                 sequence={[profile.greeting, 1000]}
                 wrapper="h1"
                 speed={40}
                 cursor={true}
-                className="
+                className={`
                   text-gray-200
                   text-2xl
                   sm:text-2xl
-                  md:text-6xl
+                  ${profile.greeting.length > 21 ? "md:text-5xl" : "md:text-6xl"}
                   font-semibold
                   tracking-wider
                   drop-shadow-lg
-                "
+                `}
                 repeat={0}
               />
 
               <TypeAnimation
+                key={profile.headline}
                 sequence={[profile.headline, 3000]}
                 wrapper="p"
                 speed={90}
@@ -68,7 +72,7 @@ const Home: React.FC = () => {
         ================================================== */}
 
         <img
-          src="/avatarYo/Me7.png"
+          src="/avatarYo/Me7.webp"
           alt="Agui Martínez"
           className="
             absolute
@@ -142,7 +146,7 @@ const Home: React.FC = () => {
       
     "
           >
-            Hello I´m Mega
+            {t.home.mega}
           </div>
 
           <div className=" absolute z-40 right-5 sm:right-[-30px] md:right-[-45px]
@@ -180,11 +184,11 @@ const Home: React.FC = () => {
             w-full
           "
         >
-          <Button texto="COURSES" link="/courses" />
+          <Button texto={t.sections.courses} link="/courses" />
 
-          <Button texto="PROJECTS" link="/projects" />
+          <Button texto={t.sections.projects} link="/projects" />
 
-          <Button texto="TOOLS" link="/tools" />
+          <Button texto={t.sections.tools} link="/tools" />
         </div>
       </div>
     </section>

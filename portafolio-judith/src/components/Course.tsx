@@ -22,7 +22,7 @@ const Course: React.FC<ProjectsProps> = ({
       type="button"
       onClick={handleOpenPdf}
       disabled={!pdf}
-      className=" relative  flex flex-col h-40 w-36 sm:h-52 sm:w-56 md:h-40 md:w-72 group disabled:cursor-default"
+      className=" relative  flex flex-col w-36 sm:w-56 md:w-72 group disabled:cursor-default"
     >
       {/* =========================
           IMAGEN
@@ -31,7 +31,7 @@ const Course: React.FC<ProjectsProps> = ({
         src={image || "/Projects/BiCitas.png"}
         alt={title || "Project"}
         className=" object-contain transition-all duration-300  md:group-hover:scale-105 
-          h-full
+          max-h-40 sm:max-h-52 md:h-40
           w-full"
       />
 

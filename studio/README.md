@@ -18,6 +18,12 @@ Requiere Node.js 22.21 o superior. Ejecuta todo dentro de `studio/`:
 6. `npm run seed` carga el contenido actual. No sobrescribe secciones que ya existan.
 7. `npm run deploy` publica el panel en una dirección `*.sanity.studio`.
 
+## Español e inglés
+
+Cada texto que se traduce tiene dos campos: (inglés) y (español). Si el de español está vacío, el sitio muestra el de inglés.
+
+`npm run translate` llena los campos en español que estén vacíos con la traducción inicial. No cambia ningún texto que ya exista y, al final, muestra los que falta traducir a mano. Ejecútalo después de `npm run deploy`, para que el panel ya tenga los campos nuevos.
+
 ## Desarrollo
 
 - `npm run dev` abre el panel en `http://localhost:3333`.

@@ -3,10 +3,13 @@ import Button from "../components/Button";
 import BackgroundGray from "../components/BackgroundGray";
 import { motion } from "motion/react";
 import { useContent } from "../content/useContent";
+import { useLanguage } from "../i18n/useLanguage";
+import { labelSize } from "../i18n/labelSize";
 import Tool from "../components/Tool";
 
 const Tools: React.FC = () => {
   const { tools } = useContent();
+  const { t } = useLanguage();
 
   return (
     <section className="flex items-center justify-center px-4 pt-36 md:pt-32 pb-28">
@@ -69,24 +72,23 @@ const Tools: React.FC = () => {
             ease: "easeOut",
           }}
          
-          className=" z-20 absolute h-8 w-24 md:h-12 md:w-32 bg-[#6C958D] rounded-2xl
+          className={` z-20 absolute h-8 w-24 md:h-12 md:w-32 bg-[#6C958D] rounded-2xl
 
             flex
             items-center
             justify-center
 
             text-white
-            text-sm
-            md:text-base
+            ${labelSize(t.sections.tools)}
 
             font-semibold
             shadow-lg
 
             md:right-60
             right-2
-          "
+          `}
         >
-          TOOLS
+          {t.sections.tools}
         </motion.div>
 
         {/* =========================
@@ -117,9 +119,9 @@ const Tools: React.FC = () => {
           
           "
         >
-          <Button texto="COURSES" link="/courses" />
+          <Button texto={t.sections.courses} link="/courses" />
 
-          <Button texto="PROJECTS" link="/projects" />
+          <Button texto={t.sections.projects} link="/projects" />
         </div>
       </div>
     </section>

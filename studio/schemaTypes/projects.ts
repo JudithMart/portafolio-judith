@@ -1,6 +1,6 @@
 import { ProjectsIcon } from "@sanity/icons/Projects";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { internalPage } from "./fields";
+import { bilingual, internalPage } from "./fields";
 
 export const projects = defineType({
   name: "projects",
@@ -19,25 +19,29 @@ export const projects = defineType({
           title: "Proyecto",
           type: "object",
           fields: [
-            defineField({
-              name: "title",
-              title: "Nombre",
-              type: "string",
-              validation: (rule) => rule.required(),
-            }),
+            ...bilingual(
+              defineField({
+                name: "title",
+                title: "Nombre",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ),
             defineField({
               name: "image",
               title: "Imagen",
               type: "image",
               validation: (rule) => rule.required(),
             }),
-            defineField({
-              name: "description",
-              title: "Descripción",
-              description: "Una o dos frases, para que quepa en la tarjeta.",
-              type: "text",
-              rows: 3,
-            }),
+            ...bilingual(
+              defineField({
+                name: "description",
+                title: "Descripción",
+                description: "Una o dos frases, para que quepa en la tarjeta.",
+                type: "text",
+                rows: 3,
+              }),
+            ),
             defineField({
               name: "technologies",
               title: "Tecnologías",
