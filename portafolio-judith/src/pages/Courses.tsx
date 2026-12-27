@@ -3,27 +3,11 @@ import Button from "../components/Button";
 
 import BackgroundGray from "../components/BackgroundGray";
 import { motion } from "motion/react";
+import { useContent } from "../content/useContent";
 import Course from "../components/Course";
 
 const Courses: React.FC = () => {
-  const courses = [
-    {
-      image: "/Courses/IA.png",
-      pdf: "/Courses/IA.pdf",
-      title: "Introduction to Artificial Intelligence",
-    },
-
-    {
-      image: "/Courses/Unity.png",
-      pdf: "/Courses/Unity.pdf",
-      title: "Unity y C# Fundamentals: VideoGame Development 2D",
-    },
-    {
-      image: "/Courses/aws.png",
-      pdf: "/Courses/aws.pdf",
-      title: "Fundamentals of AWS ",
-    },
-  ];
+  const { courses } = useContent();
 
   return (
     <>

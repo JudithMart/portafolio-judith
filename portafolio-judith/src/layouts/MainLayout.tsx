@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 // import Footer from "./Footer";
@@ -12,7 +12,11 @@ const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
       <Navbar />
 
-      <main className="relative z-10 ">{children}</main>
+      <main className="relative z-10 ">
+        <Suspense fallback={<div className="min-h-screen" />}>
+          {children}
+        </Suspense>
+      </main>
 
       <Footer />
     </div>

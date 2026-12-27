@@ -4,8 +4,11 @@ import Button from "../components/Button";
 import BackgroundGray from "../components/BackgroundGray";
 import { TypeAnimation } from "react-type-animation";
 import MegaTail from "../components/MegaTail";
+import { useContent } from "../content/useContent";
 
 const Home: React.FC = () => {
+  const { profile } = useContent();
+
   return (
     <section className="flex items-center justify-center px-4 pt-36 md:pt-36 pb-28">
       {/* HERO */}
@@ -21,7 +24,7 @@ const Home: React.FC = () => {
           <BackgroundGray className="h-[300px] sm:h-[453px] ">
             <div className=" flex flex-col items-center justify-center">
               <TypeAnimation
-                sequence={["Hi, I´m Agui Martínez", 1000]}
+                sequence={[profile.greeting, 1000]}
                 wrapper="h1"
                 speed={40}
                 cursor={true}
@@ -38,7 +41,7 @@ const Home: React.FC = () => {
               />
 
               <TypeAnimation
-                sequence={["Frontend Developer", 3000]}
+                sequence={[profile.headline, 3000]}
                 wrapper="p"
                 speed={90}
                 cursor={false}

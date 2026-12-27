@@ -155,15 +155,13 @@ const CardProjects: React.FC<ProjectsProps> = ({
             {technologies?.map((tech) => {
               const Icon = technologyIcons[tech];
 
-              if (!Icon) return null;
-
               return (
                 <div
                   key={tech}
                   title={tech}
                   className="text-xl text-white font-light transition-transform duration-200 hover:scale-110"
                 >
-                  <Icon />
+                  {Icon ? <Icon /> : <span className="text-sm">{tech}</span>}
                 </div>
               );
             })}

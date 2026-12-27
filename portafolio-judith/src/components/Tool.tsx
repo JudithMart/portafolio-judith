@@ -107,7 +107,13 @@ const Tool: React.FC<ToolProps> = ({ name, level, projects }) => {
           className=" relative z-10 flex items-center justify-center w-8 h-8 md:h-14 md:w-14 rounded-2xl
             bg-[#6C958D] shadow-lg  transition-shadow duration-300 group-hover:shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
         >
-          {Icon && <Icon className="text-white text-xl md:text-3xl" />}
+          {Icon ? (
+            <Icon className="text-white text-xl md:text-3xl" />
+          ) : (
+            <span className="text-white text-xs md:text-lg font-semibold">
+              {name.slice(0, 2)}
+            </span>
+          )}
         </motion.div>
 
         <div className=" md:hidden flex  items-center justify-center">

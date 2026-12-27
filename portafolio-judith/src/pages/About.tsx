@@ -1,10 +1,13 @@
 import React from "react";
 import { motion } from "motion/react";
+import { useContent } from "../content/useContent";
 import ArrowLine from "../components/ArrowLine";
 import Button from "../components/Button";
 import BackgroundGray from "../components/BackgroundGray";
 
 const About: React.FC = () => {
+  const { profile } = useContent();
+
   return (
     <>
       <motion.main
@@ -27,7 +30,7 @@ const About: React.FC = () => {
                 transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
                 className="text-center text-xl sm:text-3xl font-medium drop-shadow-lg text-gray-200"
               >
-                I´m Agui Judith Martínez Gutiérrez
+                {profile.aboutTitle}
               </motion.h1>
 
               <motion.p
@@ -36,7 +39,7 @@ const About: React.FC = () => {
                 transition={{ duration: 0.45, ease: "easeOut", delay: 0.25 }}
                 className="mt-2 sm:mt-2 font-thin text-xl sm:text-xl text-gray-200"
               >
-                Frontend Developer
+                {profile.headline}
               </motion.p>
 
               <motion.div
@@ -54,31 +57,21 @@ const About: React.FC = () => {
                 transition={{ duration: 0.55, ease: "easeOut", delay: 0.45 }}
                 className="pb-8 text-justify mt-4 sm:mt-10 text-gray-400 font-normal text-sm md:text-base"
               >
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, ease: "easeOut", delay: 0.5 }}
-                >
-                  Frontend-focused Full-Stack Developer with experience building
-                  responsive web applications using JavaScript/TypeScript,
-                  React, Next.js, and Vue/Nuxt.js. Experienced in creating
-                  reusable, component-based interfaces, managing relational
-                  databases, and implementing unit tests. Proficient in Node.js,
-                  Express, PostgreSQL, Prisma, Git, and Agile methodologies,
-                  applied across web projects and collaborative development
-                  environments.
-                </motion.p>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, ease: "easeOut", delay: 0.6 }}
-                  className="mt-4 sm:mt-6"
-                >
-                  I like simple things—for example, drinking Americano coffee,
-                  listening to music, and watching movies—and, most importantly,
-                  I love my dogs and my family.
-                </motion.p>
+                {profile.about.map((paragraph, index) => (
+                  <motion.p
+                    key={index}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      ease: "easeOut",
+                      delay: 0.5 + index * 0.1,
+                    }}
+                    className={index > 0 ? "mt-4 sm:mt-6" : undefined}
+                  >
+                    {paragraph}
+                  </motion.p>
+                ))}
               </motion.div>
             </motion.div>
           </BackgroundGray>

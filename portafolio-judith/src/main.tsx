@@ -3,9 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './App.css'
 import App from './App.tsx'
+import { loadContent } from './content/loadContent.ts'
+import { ContentContext } from './content/useContent.ts'
+
+const content = loadContent()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ContentContext value={content}>
+      <App />
+    </ContentContext>
   </StrictMode>,
 )
