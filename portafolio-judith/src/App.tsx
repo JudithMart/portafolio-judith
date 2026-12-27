@@ -11,6 +11,7 @@ import Courses from "./pages/Courses";
 import Tools from "./pages/Tools";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 // import Contact from "./pages/Contact";
 
 const App: React.FC = () => {
@@ -28,6 +29,7 @@ const App: React.FC = () => {
             <Route path="/tools" element={<Tools />} />
             <Route path="/resume" element={<Resume />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
             {/* <Route path="/contact" element={<Contact />} /> */}
           </Routes>
         </MainLayout>

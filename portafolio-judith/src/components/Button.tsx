@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
+import { labelSize } from "../i18n/labelSize";
 
 interface ButtonProps {
   texto: string;
@@ -27,7 +28,7 @@ const Button: React.FC<ButtonProps> = ({ texto, link }) => {
           
         "
       >
-        <span className="text-primary text-sm md:text-base font-semibold">
+        <span className={`text-primary font-semibold ${labelSize(texto)}`}>
           {texto}
         </span>
       </motion.button>

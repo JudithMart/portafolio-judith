@@ -45,6 +45,7 @@ const DogBlink: React.FC<DogBlinkProps> = ({
       <img
         src={openImage}
         alt=""
+        loading="lazy"
         className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-75 ${
           eyesClosed ? "opacity-0" : "opacity-100"
         }`}
@@ -53,6 +54,7 @@ const DogBlink: React.FC<DogBlinkProps> = ({
       <img
         src={closedImage}
         alt=""
+        loading="lazy"
         className={`relative w-full h-full object-contain transition-opacity duration-75 ${
           eyesClosed ? "opacity-100" : "opacity-0"
         }`}

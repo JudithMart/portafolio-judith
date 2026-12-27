@@ -26,6 +26,7 @@ Construido con **React + TypeScript + Vite** y **Tailwind CSS**, con animaciones
 | Enrutamiento | [React Router DOM](https://reactrouter.com/) |
 | Estilos | [Tailwind CSS](https://tailwindcss.com/) |
 | Animaciones | [Motion](https://motion.dev/) (Framer Motion), `react-type-animation` |
+| Contenido | [Sanity](https://www.sanity.io/) (panel en `studio/`) |
 | Formulario de contacto | [EmailJS](https://www.emailjs.com/) |
 | Íconos | `lucide-react`, `react-icons` |
 | Despliegue | [Vercel](https://vercel.com/) |
@@ -100,6 +101,10 @@ npm run build     # Compila la app para producción (type-check + build)
 npm run preview   # Sirve localmente el build de producción
 npm run lint      # Ejecuta ESLint sobre el proyecto
 ```
+
+##  Editar el contenido
+
+El CV, los cursos, los proyectos, las herramientas y los textos de Inicio y Sobre mí se editan en el panel de Sanity. La configuración está en [studio/README.md](studio/README.md).
 
 ##  Despliegue
 

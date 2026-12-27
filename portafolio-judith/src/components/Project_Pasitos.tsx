@@ -1,7 +1,9 @@
 import React from "react";
 import { motion, type Variants } from "motion/react";
+import { useLanguage } from "../i18n/useLanguage";
 
 const Project_pasitos: React.FC = () => {
+  const { language, t } = useLanguage();
   const scrollReveal: Variants = {
     hidden: {
       opacity: 0,
@@ -42,15 +44,11 @@ const Project_pasitos: React.FC = () => {
         className="max-w-4xl text-center"
       >
         <h1 className="text-gray-200 text-2xl md:text-4xl font-semibold tracking-wider">
-          PASITOS — VIDEO GAME
+          {t.pasitos.title}
         </h1>
 
         <p className="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-          Pasitos is a 3D therapeutic video game developed as part of the
-          RehabilyTec suite to support motor rehabilitation for children at CRIT
-          Michoacán. The game transforms physical therapy exercises into an
-          interactive experience where patients control the game using real body
-          movements.
+          {t.pasitos.intro}
         </p>
 
         <p className="mt-4 text-[#8FC9BD] text-sm md:text-base font-semibold">
@@ -67,13 +65,37 @@ const Project_pasitos: React.FC = () => {
         className="max-w-4xl mt-4"
       >
         <h2 className="text-gray-300 text-xl  font-semibold tracking-wider">
-          HOW IT WORKS
+          {t.pasitos.howItWorks}
         </h2>
-        <img
-          src="/Projects/Pasitos/HOW-IT-WORKS.png"
-          alt="How It Works"
-          className=" w-full "
-        />
+        {/* La infografía tiene el texto en inglés dentro de la imagen. */}
+        {language === "en" ? (
+          <img
+            src="/Projects/Pasitos/HOW-IT-WORKS.png"
+            alt={t.pasitos.steps
+              .map((step) => `${step.title}: ${step.text}`)
+              .join(" ")}
+            className=" w-full "
+          />
+        ) : (
+          <ol className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {t.pasitos.steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex flex-col overflow-hidden rounded-2xl border-2 border-[#6C958D] bg-[#1D1D1B] text-center"
+              >
+                <span className="pt-4 text-2xl font-semibold text-[#8FC9BD]">
+                  0{index + 1}
+                </span>
+                <p className="flex-1 p-4 text-sm leading-relaxed text-white">
+                  {step.text}
+                </p>
+                <h3 className="bg-[#6C958D] px-3 py-3 text-sm font-semibold uppercase text-white">
+                  {step.title}
+                </h3>
+              </li>
+            ))}
+          </ol>
+        )}
       </motion.div>
 
       {/* Video  */}
@@ -85,13 +107,13 @@ const Project_pasitos: React.FC = () => {
         className="w-full max-w-4xl mt-2"
       >
         <h2 className="text-gray-300 text-xl  font-semibold tracking-wider">
-          PRESENTED AT CRIT MICHOACÁN
+          {t.pasitos.presented}
         </h2>
 
         <div className="mt-4 overflow-hidden rounded-2xl ">
           <video controls className="w-full h-80">
-            <source src="/Projects/Pasitos/Presentation.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
+            <source src="/Projects/Pasitos/Presentation-web.mp4" type="video/mp4" />
+            {t.pasitos.noVideo}
           </video>
         </div>
       </motion.div>
@@ -104,20 +126,17 @@ const Project_pasitos: React.FC = () => {
         className="max-w-4xl mt-10"
       >
         <h2 className="text-gray-300 text-xl  font-semibold tracking-wider">
-          MY CONTRIBUTION
+          {t.pasitos.contribution}
         </h2>
         <p className="mt-4 text-gray-300 text-sm md:text-base leading-relaxed">
-          I contributed to the development of the player calibration system in
-          Unity and C#. I also worked on gameplay interactions, collision
-          behavior, visual assets, and the integration of session-generated data
-          with the existing platform.
+          {t.pasitos.contributionText}
         </p>
       </motion.div>
 
       {/* MANUAL */}
       <div className="w-full max-w-4xl mt-10">
         <h2 className="text-gray-300 text-xl  font-semibold tracking-wider">
-          USER MANUAL
+          {t.pasitos.manual}
         </h2>
 
         <div
@@ -125,20 +144,20 @@ const Project_pasitos: React.FC = () => {
       bg-white/10 border border-white/10"
         >
           <div>
-            <h3 className="text-white font-semibold">Pasitos — User Manual</h3>
+            <h3 className="text-white font-semibold">{t.pasitos.manualTitle}</h3>
 
             <p className="mt-1 text-sm text-white/60">
-              Technical and gameplay instructions for therapists.
+              {t.pasitos.manualText}
             </p>
           </div>
 
           <a
-            href="/Projects/Pasitos/manualPasitos.pdf"
+            href="/Projects/Pasitos/manualPasitos-web.pdf"
             target="_blank"
             rel="noreferrer"
             className=" px-5 py-3 rounded-xl  bg-[#6C958D] text-white text-sm font-semibold hover:scale-105 transition-transform  "
           >
-            Open Manual
+            {t.pasitos.openManual}
           </a>
         </div>
       </div>
@@ -146,11 +165,11 @@ const Project_pasitos: React.FC = () => {
       {/* GALLERY */}
       <div className="w-full max-w-4xl mt-14">
         <h2 className="text-gray-300 text-xl font-semibold tracking-wider">
-          PASITOS IN ACTION
+          {t.pasitos.gallery}
         </h2>
 
         <p className="mt-2 text-sm text-white/50">
-          Project presentation and testing at CRIT Michoacán.
+          {t.pasitos.galleryText}
         </p>
 
        

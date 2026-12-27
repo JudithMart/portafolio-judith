@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "../i18n/useLanguage";
 
 const tailFrames = [
-  "/dogs/Mega/image1.png",
-  "/dogs/Mega/image2.png",
+  "/dogs/Mega/image1.webp",
+  "/dogs/Mega/image2.webp",
 
  
 ];
 
 const MegaTail: React.FC = () => {
+  const { t } = useLanguage();
   const [frame, setFrame] = useState(0);
 
   useEffect(() => {
@@ -22,7 +24,7 @@ const MegaTail: React.FC = () => {
     <div className="dog-tail-container">
       <img
         src={tailFrames[frame]}
-        alt="Mi perro"
+        alt={t.home.megaAlt}
         className="dog-tail"
       />
     </div>
