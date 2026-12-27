@@ -25,6 +25,7 @@ import { BiLogoCPlusPlus, BiLogoPostgresql } from "react-icons/bi";
 import { FaFigma, FaPython, FaJava, FaCss3Alt } from "react-icons/fa";
 
 import { IoLogoHtml5 } from "react-icons/io";
+import { useLanguage } from "../i18n/useLanguage";
 
 interface ToolProps {
   name: string;
@@ -59,6 +60,8 @@ const technologyIcons: Record<string, React.ElementType> = {
 
 const Tool: React.FC<ToolProps> = ({ name, level, projects }) => {
   const Icon = technologyIcons[name];
+  const { t } = useLanguage();
+  const levelLabel = t.tools.levels[level] ?? level;
 
   const [showHover, setShowHover] = useState(false);
   const [position, setPosition] = useState({
@@ -107,11 +110,17 @@ const Tool: React.FC<ToolProps> = ({ name, level, projects }) => {
           className=" relative z-10 flex items-center justify-center w-8 h-8 md:h-14 md:w-14 rounded-2xl
             bg-[#6C958D] shadow-lg  transition-shadow duration-300 group-hover:shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
         >
-          {Icon && <Icon className="text-white text-xl md:text-3xl" />}
+          {Icon ? (
+            <Icon className="text-white text-xl md:text-3xl" />
+          ) : (
+            <span className="text-white text-xs md:text-lg font-semibold">
+              {name.slice(0, 2)}
+            </span>
+          )}
         </motion.div>
 
         <div className=" md:hidden flex  items-center justify-center">
-          <p className="mt-1 text-white text-xs font-light">{level}</p>
+          <p className="mt-1 text-white text-xs font-light">{levelLabel}</p>
         </div>
       </motion.article>
 
@@ -158,10 +167,10 @@ const Tool: React.FC<ToolProps> = ({ name, level, projects }) => {
 
             <div className="mt-4">
               <p className="text-white/50 text-xs uppercase tracking-wider">
-                Level
+                {t.tools.level}
               </p>
 
-              <p className="mt-1 text-white text-sm font-medium">{level}</p>
+              <p className="mt-1 text-white text-sm font-medium">{levelLabel}</p>
             </div>
 
             {/* Proyects */}
@@ -169,7 +178,7 @@ const Tool: React.FC<ToolProps> = ({ name, level, projects }) => {
             {projects.length > 0 && (
               <div className="mt-4">
                 <p className="text-white/50 text-xs uppercase tracking-wider">
-                  Projects
+                  {t.tools.projects}
                 </p>
 
                 <ul className="mt-2 space-y-1">

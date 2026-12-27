@@ -2,135 +2,14 @@ import React from "react";
 import Button from "../components/Button";
 import BackgroundGray from "../components/BackgroundGray";
 import { motion } from "motion/react";
+import { useContent } from "../content/useContent";
+import { useLanguage } from "../i18n/useLanguage";
+import { labelSize } from "../i18n/labelSize";
 import Tool from "../components/Tool";
 
 const Tools: React.FC = () => {
-  const tools = [
-    {
-      name: "C++",
-      level: "Intermediate",
-      projects: ["Coding Cup Michoacán", "Programming Competitions"],
-    },
-
-    {
-      name: "C#",
-      level: "Basic",
-      projects: ["PASITOS — Video Game"],
-    },
-
-    {
-      name: "JavaScript",
-      level: "Intermediate",
-      projects: [
-        "BiCitas Históricas",
-        "ChefPick",
-        "Wedding Invitation",
-        "Flight Search Engine",
-      ],
-    },
-
-    {
-      name: "React",
-      level: "Intermediate",
-      projects: ["All Projects"],
-    },
-
-    {
-      name: "Tailwind CSS",
-      level: "Intermediate",
-      projects: ["All Projects"],
-    },
-
-    {
-      name: "Next.js",
-      level: "Basic",
-      projects: ["ChefPick"],
-    },
-
-    {
-      name: "Vue.js",
-      level: "Intermediate",
-      projects: ["GenCode Tech"],
-    },
-
-    {
-      name: "Vite",
-      level: "Intermediate",
-      projects: ["BiCitas Históricas", "ChefPick"],
-    },
-
-    {
-      name: "HTML",
-      level: "Intermediate",
-      projects: [""],
-    },
-
-    {
-      name: "CSS",
-      level: "Intermediate",
-      projects: ["All Projects"],
-    },
-
-    {
-      name: "Node.js",
-      level: "Intermediate",
-      projects: ["All Projects"],
-    },
-
-    {
-      name: "PostgreSQL",
-      level: "Intermediate",
-      projects: [""],
-    },
-
-    {
-      name: "Supabase",
-      level: "Intermediate",
-      projects: ["BiCitas Históricas"],
-    },
-
-    {
-      name: "GitHub",
-      level: "Intermediate",
-      projects: ["All Projects"],
-    },
-
-    {
-      name: "Jira",
-      level: "Basic",
-      projects: [""],
-    },
-
-    {
-      name: "Java",
-      level: "Intermediate",
-      projects: ["Programming Competitions"],
-    },
-
-    {
-      name: "Python",
-      level: "Basic",
-      projects: ["Programming Competitions"],
-    },
-
-    {
-      name: "Figma",
-      level: "Basic",
-      projects: ["GenCode Tech", "BiCitas Históricas"],
-    },
-
-    {
-      name: "Nuxt.js",
-      level: "Basic",
-      projects: ["GenCode Tech"],
-    },
-
-    {
-      name: "Unity",
-      level: "Basic",
-      projects: ["PASITOS — Video Game"],
-    },
-  ];
+  const { tools } = useContent();
+  const { t } = useLanguage();
 
   return (
     <section className="flex items-center justify-center px-4 pt-36 md:pt-32 pb-28">
@@ -193,24 +72,23 @@ const Tools: React.FC = () => {
             ease: "easeOut",
           }}
          
-          className=" z-20 absolute h-8 w-24 md:h-12 md:w-32 bg-[#6C958D] rounded-2xl
+          className={` z-20 absolute h-8 w-24 md:h-12 md:w-32 bg-[#6C958D] rounded-2xl
 
             flex
             items-center
             justify-center
 
             text-white
-            text-sm
-            md:text-base
+            ${labelSize(t.sections.tools)}
 
             font-semibold
             shadow-lg
 
             md:right-60
             right-2
-          "
+          `}
         >
-          TOOLS
+          {t.sections.tools}
         </motion.div>
 
         {/* =========================
@@ -241,9 +119,9 @@ const Tools: React.FC = () => {
           
           "
         >
-          <Button texto="COURSES" link="/courses" />
+          <Button texto={t.sections.courses} link="/courses" />
 
-          <Button texto="PROJECTS" link="/projects" />
+          <Button texto={t.sections.projects} link="/projects" />
         </div>
       </div>
     </section>
